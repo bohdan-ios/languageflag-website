@@ -18,6 +18,8 @@
     <meta name="twitter:description" content="Try the keyboard layout indicator for macOS in your browser.">
     <meta name="twitter:image" content="https://languageflag.bohdanios.com/app-icon.png">
     <link rel="preload" as="image" href="macos-wallpaper.png">
+    <!-- The deployment build replaces this with a locally compiled Tailwind stylesheet. -->
+    <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="styles.css?v=2">
     <script src="main.js?v=2" defer></script>
 </head>
@@ -101,6 +103,7 @@
                 </div>
                 <div class="controls" hidden>
                     <span class="try">Try it</span>
+                    <span class="sr-only">Choose a language to pause the demo and preview a layout change. Your Mac settings stay the same.</span>
                     <div class="layouts" role="group" aria-label="Choose a layout to preview">
                         <button type="button" data-name="ABC" aria-label="EN — English (ABC)" aria-pressed="true" title="English (ABC)"><img src="flags/us.png" alt="">EN</button>
                         <button type="button" data-name="Ukrainian" aria-label="UA — Ukrainian" aria-pressed="false" title="Українська"><img src="flags/ukraine.png" alt="">UA</button>

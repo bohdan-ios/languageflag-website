@@ -33,6 +33,7 @@
 * { box-sizing: border-box; }
 body, h1, h2, p { margin: 0; }
 body {
+    line-height: normal;
     background: radial-gradient(ellipse 55% 510px at 73% 350px, var(--glow), transparent 94%) no-repeat, var(--bg);
     color: var(--ink);
 }
