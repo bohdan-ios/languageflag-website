@@ -1,383 +1,177 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-    <title>LanguageFlag - Beautiful Keyboard Layout Indicator for macOS</title>
-    <meta name="description"
-        content="Never lose track of your keyboard layout. LanguageFlag displays a beautiful flag indicator showing your active language.">
-    <link rel="canonical" href="https://bohdan-ios.github.io/languageflag-website/">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LanguageFlag — Keyboard layout indicator for Mac</title>
+    <meta name="description" content="See a flag when you switch keyboard layouts on your Mac. Try the interactive demo and download LanguageFlag for free. Works offline on macOS 12 and later.">
+    <link rel="canonical" href="https://languageflag.bohdanios.com/">
     <link rel="icon" href="app-icon.png" type="image/png">
     <link rel="sitemap" type="application/xml" href="/sitemap.xml">
-
-    <!-- Open Graph -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://bohdan-ios.github.io/languageflag-website/">
-    <meta property="og:title" content="LanguageFlag - Beautiful Keyboard Layout Indicator for macOS">
-    <meta property="og:description"
-        content="Never lose track of your keyboard layout. LanguageFlag displays a beautiful flag indicator showing your active language.">
-    <meta property="og:image" content="https://bohdan-ios.github.io/languageflag-website/app-icon.png">
-
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="LanguageFlag - Beautiful Keyboard Layout Indicator for macOS">
-    <meta name="twitter:description"
-        content="Never lose track of your keyboard layout. LanguageFlag displays a beautiful flag indicator showing your active language.">
-    <meta name="twitter:image" content="https://bohdan-ios.github.io/languageflag-website/app-icon.png">
-
-    <!-- Performance: preconnect + preload -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdn.tailwindcss.com">
-    <link rel="preload" as="image" href="app-icon.png">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="styles.css">
+    <meta property="og:url" content="https://languageflag.bohdanios.com/">
+    <meta property="og:title" content="LanguageFlag — Keyboard layout indicator for Mac">
+    <meta property="og:description" content="See your active keyboard layout on screen and in the macOS menu bar. Try switching languages in the demo.">
+    <meta property="og:image" content="https://languageflag.bohdanios.com/app-icon.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="LanguageFlag — Keyboard layout indicator for Mac">
+    <meta name="twitter:description" content="Try the keyboard layout indicator for macOS in your browser.">
+    <meta name="twitter:image" content="https://languageflag.bohdanios.com/app-icon.png">
+    <link rel="preload" as="image" href="macos-wallpaper.png">
+    <link rel="stylesheet" href="styles.css?v=2">
+    <script src="main.js?v=2" defer></script>
 </head>
+<body>
+    <a class="skip" href="#main-content">Skip to main content</a>
+    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <symbol id="apple" viewBox="0 0 24 24">
+            <path fill="currentColor" stroke="none" d="M17.05 12.57c.04 3.35 2.94 4.47 2.97 4.48-.02.08-.46 1.6-1.52 3.17-.92 1.35-1.87 2.67-3.37 2.7-1.47.03-1.95-.88-3.63-.88s-2.2.85-3.6.91c-1.44.05-2.55-1.45-3.48-2.79C2.53 17.4 1.06 12.35 3 8.95c.96-1.69 2.68-2.76 4.55-2.78 1.43-.03 2.78.95 3.64.95.87 0 2.5-1.17 4.22-.99.72.03 2.74.29 4.04 2.22-.1.07-2.43 1.43-2.4 4.22ZM14.32 4.33C15.1 3.38 15.64 2.07 15.49.77c-1.13.05-2.5.76-3.31 1.72-.73.84-1.38 2.19-1.2 3.47 1.25.1 2.54-.63 3.34-1.63Z"/>
+        </symbol>
+        <symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 13.5A9 9 0 0 1 10.5 3.2a9 9 0 1 0 10.3 10.3Z"/></symbol>
+        <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
+        <symbol id="pause" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 5q0-1 1-1h3q1 0 1 1v14q0 1-1 1H6q-1 0-1-1Zm9 0q0-1 1-1h3q1 0 1 1v14q0 1-1 1h-3q-1 0-1-1Z"/></symbol>
+        <symbol id="play" viewBox="0 0 24 24"><path d="M7 4 20 12 7 20Z" fill="currentColor"/></symbol>
+        <symbol id="terminal" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></symbol>
+    </svg>
 
-<body class="bg-gray-50">
-
-    <!-- Skip Navigation -->
-    <a href="#main-content" class="skip-link">Skip to main content</a>
-
-    <!-- Theme Toggle Button -->
-    <button class="theme-toggle" onclick="toggleTheme()" id="theme-toggle-btn" aria-label="Switch to dark mode">
-        <span id="theme-icon" aria-hidden="true">🌙</span>
-    </button>
-
-    <!-- Header -->
-    <nav class="fixed top-0 w-full bg-white/80 backdrop-blur-lg z-50 border-b border-gray-200">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-16">
-                <div class="flex items-center space-x-2">
-                    <img src="app-icon.png" alt="LanguageFlag" width="32" height="32" class="w-8 h-8 rounded-lg">
-                    <span class="text-xl font-bold text-gray-900">LanguageFlag</span>
-                </div>
-                <div class="hidden md:flex items-center space-x-8">
-                    <a href="#features" class="text-gray-600 hover:text-gray-900 transition">Features</a>
-                    <a href="#demo" class="text-gray-600 hover:text-gray-900 transition">Demo</a>
-                    <a href="https://github.com/bohdan-ios/LanguageFlag/releases/latest/download/LanguageFlag.zip"
-                        class="bg-gradient-to-r from-purple-600 to-indigo-600 text-white px-6 py-2 rounded-full hover:shadow-lg transition">Download</a>
-                </div>
-            </div>
-        </div>
-    </nav>
+    <header class="wrap">
+        <a class="brand" href="./"><img src="app-icon.png" width="36" height="36" alt="">LanguageFlag</a>
+        <nav aria-label="Main">
+            <a href="#features">Features</a>
+            <a href="#faq">FAQ</a>
+            <a class="github" href="https://github.com/bohdan-ios/LanguageFlag">GitHub
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
+            </a>
+            <button id="theme" type="button" aria-label="Switch to dark mode" hidden>
+                <svg aria-hidden="true"><use href="#moon"/></svg>
+            </button>
+        </nav>
+    </header>
 
     <main id="main-content">
-
-        <!-- Hero Section -->
-        <section class="pt-32 pb-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-purple-50 via-white to-indigo-50">
-            <div class="max-w-6xl mx-auto text-center">
-                <h1 class="text-5xl md:text-7xl font-bold text-gray-900 mb-6">
-                    Never Lose Track of Your<br />
-                    <span class="gradient-text">Keyboard Layout</span>
-                </h1>
-                <p class="text-xl md:text-2xl text-gray-600 mb-12 max-w-3xl mx-auto">
-                    Beautiful, minimal flag indicator that shows your active language layout on macOS.
-                    Perfect for multilingual users.
+        <section class="hero wrap" aria-labelledby="headline">
+            <div class="intro">
+                <p class="eyebrow">
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="1.5" y="4.5" width="21" height="15" rx="3"/><path d="M5 9h.1M8.5 9h.1M12 9h.1M15.5 9h.1M19 9h.1M5 12h.1M8.5 12h.1M12 12h.1M15.5 12h.1M19 12h.1M8.5 15.3h7"/></svg>
+                    Keyboard indicator for macOS
                 </p>
-
-                <!-- Visual Demo -->
-                <div
-                    class="flex flex-col md:flex-row justify-center items-center space-y-6 md:space-y-0 md:space-x-8 mb-12">
-                    <div class="text-center">
-                        <div class="bg-white rounded-2xl shadow-2xl p-6 md:p-8 mb-4">
-                            <span class="text-6xl md:text-7xl flag-demo" aria-hidden="true">🇺🇸</span>
-                        </div>
-                        <p class="text-sm text-gray-500">English</p>
-                    </div>
-                    <div class="hidden md:block text-4xl text-gray-300" aria-hidden="true">→</div>
-                    <div class="md:hidden text-4xl text-gray-300 transform rotate-90" aria-hidden="true">→</div>
-                    <div class="text-center">
-                        <div class="bg-white rounded-2xl shadow-2xl p-6 md:p-8 mb-4">
-                            <span class="text-6xl md:text-7xl flag-demo" style="animation-delay: 0.3s;"
-                                aria-hidden="true">🇺🇦</span>
-                        </div>
-                        <p class="text-sm text-gray-500">Ukrainian</p>
-                    </div>
-                    <div class="hidden md:block text-4xl text-gray-300" aria-hidden="true">→</div>
-                    <div class="md:hidden text-4xl text-gray-300 transform rotate-90" aria-hidden="true">→</div>
-                    <div class="text-center">
-                        <div class="bg-white rounded-2xl shadow-2xl p-6 md:p-8 mb-4">
-                            <span class="text-6xl md:text-7xl flag-demo" style="animation-delay: 0.6s;"
-                                aria-hidden="true">🇪🇸</span>
-                        </div>
-                        <p class="text-sm text-gray-500">Spanish</p>
-                    </div>
-                </div>
-
-                <div class="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-4">
-                    <a href="https://github.com/bohdan-ios/LanguageFlag/releases/latest/download/LanguageFlag.zip"
-                        class="bg-gradient-to-r from-purple-600 to-indigo-600 text-white px-8 py-4 rounded-full text-lg font-semibold hover:shadow-2xl transition transform hover:scale-105">
-                        Download for macOS
+                <h1 id="headline">Know your layout<br><span>at a glance.</span></h1>
+                <p class="lead">When you switch keyboard layouts, LanguageFlag briefly shows a flag on your Mac. The active layout stays in your menu bar.</p>
+            </div>
+            <div class="install" id="download">
+                <div class="actions">
+                    <a class="primary" href="https://github.com/bohdan-ios/LanguageFlag/releases/latest/download/LanguageFlag.zip">
+                        <svg aria-hidden="true"><use href="#apple"/></svg> Download for Mac
                     </a>
-                    <a href="#demo"
-                        class="bg-white text-gray-700 px-8 py-4 rounded-full text-lg font-semibold border-2 border-gray-200 hover:border-purple-600 transition">
-                        See It in Action
+                    <a class="secondary" id="brew" href="#homebrew">
+                        <svg aria-hidden="true"><use href="#terminal"/></svg> Homebrew
                     </a>
                 </div>
-
-                <p class="text-sm text-gray-500 mt-6">macOS 12+ &#x2022; Free &#x2022; No credit card required</p>
+                <p class="compatibility">Free <span>·</span> macOS 12 or later <span>·</span> No account needed</p>
             </div>
-        </section>
 
-        <!-- Features Section -->
-        <section id="features" class="py-20 px-4 sm:px-6 lg:px-8">
-            <div class="max-w-6xl mx-auto">
-                <div class="text-center mb-16">
-                    <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-                        Why <span class="gradient-text">LanguageFlag</span>?
-                    </h2>
-                    <p class="text-xl text-gray-600">Simple, beautiful, and powerful</p>
+            <div id="demo" aria-label="Interactive keyboard layout demo" role="group">
+                <div class="screen" aria-hidden="true">
+                    <div class="menubar">
+                        <svg><use href="#apple"/></svg>
+                        <b>Finder</b><span>File</span><span>Edit</span><span>View</span><span>Go</span><span>Window</span><span>Help</span>
+                        <span class="current"><img src="flags/us.png" alt=""><span>ABC</span></span>
+                        <svg viewBox="0 0 28 15"><rect x="1" y="1.5" width="23" height="12" rx="3"/><rect x="3.3" y="3.7" width="17" height="7.6" rx="1" fill="currentColor" stroke="none"/><path d="M26.5 6v3"/></svg>
+                        <svg viewBox="0 0 24 24" stroke-width="3.4"><path d="M2 8a16 16 0 0 1 20 0M6 13a10 10 0 0 1 12 0M10 18a3 3 0 0 1 4 0"/></svg>
+                        <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+                        <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="7" rx="3.5"/><rect x="2" y="14" width="20" height="7" rx="3.5"/><circle cx="6" cy="6.5" r="1" fill="currentColor"/><circle cx="18" cy="17.5" r="1" fill="currentColor"/></svg>
+                        <span>9:41 AM</span>
+                    </div>
+                    <div class="indicator">
+                        <img src="flags/us.png" alt="">
+                        <span>ABC</span>
+                    </div>
+                    <div class="dock">
+                        <svg viewBox="0 0 32 32" class="finder"><path fill="#e1f4ff" stroke="none" d="M18 0H32V32H18Q14 23 16 19H11Q12 9 18 0"/><path d="M8 9v4m15-4v4M6 21q10 7 20 0" stroke="#0f2946"/></svg>
+                        <svg viewBox="0 0 32 32" class="browser"><circle cx="16" cy="16" r="14" stroke-dasharray="1 2.14" stroke="white"/><path fill="#fff" stroke="none" d="m5 27 9-13 4 4Z"/><path fill="#f33" stroke="none" d="m27 5-9 13-4-4Z"/></svg>
+                        <svg viewBox="0 0 32 32" class="messages"><path fill="#fff" stroke="none" d="M8 24a12 10 0 1 1 5 1L6 28Z"/></svg>
+                        <svg viewBox="0 0 32 32" class="mail"><rect x="4" y="8" width="24" height="17" rx="2" fill="white" stroke="none"/><path stroke="#33aaff" d="m4 9 12 9L28 9"/></svg>
+                        <div class="calendar"><b>MON</b>12</div>
+                        <div class="photos"></div>
+                        <div class="notes"></div>
+                        <svg viewBox="0 0 32 32" class="music"><path fill="#fff" stroke="none" d="M12 9 25 6V21a4 3 0 1 1-2-2.6V12l-9 2v10a4 3 0 1 1-2-2.6Z"/></svg>
+                        <svg viewBox="0 0 32 32" class="settings"><circle cx="16" cy="16" r="10" stroke="#64666d" stroke-width="6" stroke-dasharray="2.5 2"/><circle cx="16" cy="16" r="5" stroke="#50515c" stroke-width="3"/></svg>
+                        <i></i><div class="bin"></div>
+                    </div>
                 </div>
-
-                <div class="grid md:grid-cols-3 gap-8">
-                    <!-- Feature 1 -->
-                    <div class="feature-card bg-white rounded-2xl p-8 shadow-lg">
-                        <div class="text-5xl mb-4" aria-hidden="true">👁️</div>
-                        <h3 class="text-2xl font-bold text-gray-900 mb-3">Always Visible</h3>
-                        <p class="text-gray-600">See your active layout at a glance. Customizable position and size to
-                            fit
-                            your workflow.</p>
+                <div class="controls" hidden>
+                    <span class="try">Try it</span>
+                    <div class="layouts" role="group" aria-label="Choose a layout to preview">
+                        <button type="button" data-name="ABC" aria-label="EN — English (ABC)" aria-pressed="true" title="English (ABC)"><img src="flags/us.png" alt="">EN</button>
+                        <button type="button" data-name="Ukrainian" aria-label="UA — Ukrainian" aria-pressed="false" title="Українська"><img src="flags/ukraine.png" alt="">UA</button>
+                        <button type="button" data-name="Spanish" aria-label="ES — Spanish" aria-pressed="false" title="Español"><img src="flags/spain.png" alt="">ES</button>
+                        <button type="button" data-name="French" aria-label="FR — French" aria-pressed="false" title="Français"><img src="flags/france.png" alt="">FR</button>
+                        <button type="button" data-name="German" aria-label="DE — German" aria-pressed="false" title="Deutsch"><img src="flags/germany.png" alt="">DE</button>
                     </div>
-
-                    <!-- Feature 2 -->
-                    <div class="feature-card bg-white rounded-2xl p-8 shadow-lg">
-                        <div class="text-5xl mb-4" aria-hidden="true">⚡</div>
-                        <h3 class="text-2xl font-bold text-gray-900 mb-3">Lightning Fast</h3>
-                        <p class="text-gray-600">Instant updates when you switch layouts. Native macOS app with zero
-                            lag.
-                        </p>
-                    </div>
-
-                    <!-- Feature 3 -->
-                    <div class="feature-card bg-white rounded-2xl p-8 shadow-lg">
-                        <div class="text-5xl mb-4" aria-hidden="true">🎨</div>
-                        <h3 class="text-2xl font-bold text-gray-900 mb-3">Highly Customizable</h3>
-                        <p class="text-gray-600">Choose display duration, position, size, and animations. Make it yours.
-                        </p>
-                    </div>
-
-                    <!-- Feature 4 -->
-                    <div class="feature-card bg-white rounded-2xl p-8 shadow-lg">
-                        <div class="text-5xl mb-4" aria-hidden="true">🌍</div>
-                        <h3 class="text-2xl font-bold text-gray-900 mb-3">All Languages</h3>
-                        <p class="text-gray-600">Supports every keyboard layout. Beautiful flag emojis for instant
-                            recognition.</p>
-                    </div>
-
-                    <!-- Feature 5 -->
-                    <div class="feature-card bg-white rounded-2xl p-8 shadow-lg">
-                        <div class="text-5xl mb-4" aria-hidden="true">🪶</div>
-                        <h3 class="text-2xl font-bold text-gray-900 mb-3">Lightweight</h3>
-                        <p class="text-gray-600">Minimal resource usage. Runs quietly in the background without draining
-                            battery.</p>
-                    </div>
-
-                    <!-- Feature 6 -->
-                    <div class="feature-card bg-white rounded-2xl p-8 shadow-lg">
-                        <div class="text-5xl mb-4" aria-hidden="true">🔒</div>
-                        <h3 class="text-2xl font-bold text-gray-900 mb-3">Privacy First</h3>
-                        <p class="text-gray-600">No tracking, no analytics, no internet required. Your data stays on
-                            your
-                            Mac.</p>
-                    </div>
+                    <button type="button" id="playback" aria-label="Pause demo"><svg aria-hidden="true"><use href="#pause"/></svg></button>
                 </div>
             </div>
         </section>
 
-        <!-- Interactive Demo Section -->
-        <section id="demo" class="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-indigo-50 to-purple-50">
-            <div class="max-w-6xl mx-auto text-center">
-                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-                    Try It Yourself
-                </h2>
-                <p class="text-xl text-gray-600 mb-12">Click a language to see LanguageFlag in action</p>
-
-                <!-- Language Selection Buttons -->
-                <div class="flex flex-wrap justify-center gap-4 mb-8">
-                    <button onclick="showFlag('flags/us.png', 'English', 'EN')"
-                        class="bg-gradient-to-r from-purple-600 to-indigo-600 text-white px-6 py-3 rounded-full font-semibold hover:shadow-lg transition transform hover:scale-105">
-                        English
-                    </button>
-                    <button onclick="showFlag('flags/ukraine.png', 'Українська', 'UA')"
-                        class="bg-gradient-to-r from-purple-600 to-indigo-600 text-white px-6 py-3 rounded-full font-semibold hover:shadow-lg transition transform hover:scale-105">
-                        Українська
-                    </button>
-                    <button onclick="showFlag('flags/spain.png', 'Español', 'ES')"
-                        class="bg-gradient-to-r from-purple-600 to-indigo-600 text-white px-6 py-3 rounded-full font-semibold hover:shadow-lg transition transform hover:scale-105">
-                        Español
-                    </button>
-                    <button onclick="showFlag('flags/france.png', 'Français', 'FR')"
-                        class="bg-gradient-to-r from-purple-600 to-indigo-600 text-white px-6 py-3 rounded-full font-semibold hover:shadow-lg transition transform hover:scale-105">
-                        Français
-                    </button>
-                    <button onclick="showFlag('flags/germany.png', 'Deutsch', 'DE')"
-                        class="bg-gradient-to-r from-purple-600 to-indigo-600 text-white px-6 py-3 rounded-full font-semibold hover:shadow-lg transition transform hover:scale-105">
-                        Deutsch
-                    </button>
-                </div>
-
-                <!-- macOS Desktop Environment -->
-                <div class="macos-desktop">
-                    <!-- Demo Window Container -->
-                    <div id="flag-display" class="demo-window-container" aria-live="polite" aria-atomic="true">
-                    </div>
-
-                    <!-- macOS Dock -->
-                    <div class="dock-wrapper">
-                        <div class="macos-dock" aria-hidden="true">
-                            <div class="dock-icon" title="Finder">📁</div>
-                            <div class="dock-icon" title="Safari">🧭</div>
-                            <div class="dock-icon" title="Messages">💬</div>
-                            <div class="dock-icon" title="Mail">✉️</div>
-                            <div class="dock-icon" title="Calendar">📅</div>
-                            <div class="dock-icon active" title="LanguageFlag">
-                                <img src="app-icon.png" alt="LanguageFlag" width="56" height="56" class="dock-icon-img"
-                                    style="width: 100%; height: 100%; border-radius: 12px;">
-                            </div>
-                            <div class="dock-icon" title="VS Code">💻</div>
-                            <div class="dock-icon" title="Slack">💼</div>
-                            <div class="dock-icon" title="Spotify">🎵</div>
-                            <div class="dock-icon" title="Settings">⚙️</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <section class="wrap features" id="features" aria-label="Features">
+            <article>
+                <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="3.5" width="20" height="14" rx="2.5"/><path d="M8 21h8m-4-3.5V21M2 8h20m-5-2.2h2"/></svg>
+                <h2>Always in the menu bar</h2>
+                <p>Check your layout before typing or click the flag to switch input sources.</p>
+            </article>
+            <article>
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4v5m0 4v7M12 4v10m0 4v2M20 4v2m0 4v10"/><circle cx="4" cy="11" r="2.3"/><circle cx="12" cy="16" r="2.3"/><circle cx="20" cy="8" r="2.3"/></svg>
+                <h2>Make it yours</h2>
+                <p>Pick a position, size and animation. Use your own images for similar layouts.</p>
+            </article>
+            <article>
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5Z"/><path d="m8.5 11.5 2.5 2.6 4.8-5"/></svg>
+                <h2>Private by design</h2>
+                <p>LanguageFlag works offline. Your settings stay on your Mac, and the app never records what you type.</p>
+            </article>
         </section>
 
-        <!-- Use Cases Section -->
-        <section class="py-20 px-4 sm:px-6 lg:px-8">
-            <div class="max-w-6xl mx-auto">
-                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 text-center mb-16">
-                    Perfect For
-                </h2>
-
-                <div class="grid md:grid-cols-2 gap-8">
-                    <div class="bg-gradient-to-br from-purple-100 to-indigo-100 rounded-2xl p-8">
-                        <div class="text-4xl mb-4" aria-hidden="true">💻</div>
-                        <h3 class="text-2xl font-bold text-gray-900 mb-3">Developers</h3>
-                        <p class="text-gray-700">Switching between English for code and your native language for
-                            documentation? Never type in the wrong layout again.</p>
-                    </div>
-
-                    <div class="bg-gradient-to-br from-indigo-100 to-purple-100 rounded-2xl p-8">
-                        <div class="text-4xl mb-4" aria-hidden="true">📝</div>
-                        <h3 class="text-2xl font-bold text-gray-900 mb-3">Writers &amp; Translators</h3>
-                        <p class="text-gray-700">Working with multiple languages? Know exactly which layout is active
-                            before
-                            you start typing.</p>
-                    </div>
-
-                    <div class="bg-gradient-to-br from-purple-100 to-pink-100 rounded-2xl p-8">
-                        <div class="text-4xl mb-4" aria-hidden="true">🎓</div>
-                        <h3 class="text-2xl font-bold text-gray-900 mb-3">Students &amp; Teachers</h3>
-                        <p class="text-gray-700">Learning a new language? Keep track of your active keyboard while
-                            taking
-                            notes or practicing.</p>
-                    </div>
-
-                    <div class="bg-gradient-to-br from-pink-100 to-purple-100 rounded-2xl p-8">
-                        <div class="text-4xl mb-4" aria-hidden="true">🌐</div>
-                        <h3 class="text-2xl font-bold text-gray-900 mb-3">Multilingual Users</h3>
-                        <p class="text-gray-700">Using 3+ languages daily? This is the tool you didn't know you needed.
-                        </p>
-                    </div>
-                </div>
+        <section class="wrap faq" id="faq" aria-labelledby="faq-title">
+            <div>
+                <h2 id="faq-title">Common questions</h2>
+                <a href="https://bohdanios.com/languageflag/support/">Visit support <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="questions">
+                <details>
+                    <summary>How do I get started?</summary>
+                    <p><a href="#download">Download LanguageFlag</a>, open the ZIP file and drag the app to Applications. Open it and look for the flag in the menu bar. Switch between two input sources using your usual Mac shortcut to see the indicator.</p>
+                </details>
+                <details id="homebrew">
+                    <summary>Can I install it with Homebrew?</summary>
+                    <p>Run this command in Terminal, then open LanguageFlag from Applications.</p>
+                    <div class="command"><code>brew install --cask bohdan-ios/languageflag/languageflag</code><button type="button" id="copy" hidden>Copy</button></div>
+                    <span class="copy-status" role="status"></span>
+                </details>
+                <details>
+                    <summary>Can I keep my keyboard shortcut?</summary>
+                    <p>Yes. LanguageFlag follows the active input source in macOS. Keep switching the way you already do, including with Caps Lock if you use it to switch languages.</p>
+                </details>
+                <details>
+                    <summary>What if I use two layouts for the same language?</summary>
+                    <p>Click the menu bar flag and open Preferences → Custom Images. Assign a different image to each layout so you can tell them apart.</p>
+                </details>
+                <details>
+                    <summary>Why don’t I see the indicator?</summary>
+                    <p>Make sure you have at least two input sources in your Mac’s Keyboard settings. Open LanguageFlag from Applications and switch layouts. In Preferences → Appearance you can adjust how long the flag stays visible.</p>
+                </details>
             </div>
         </section>
-
-        <!-- Download/CTA Section -->
-        <section id="download"
-            class="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-purple-600 to-indigo-600 text-white">
-            <div class="max-w-4xl mx-auto text-center">
-                <h2 class="text-4xl md:text-5xl font-bold mb-6">
-                    Ready to Never Miss Your Layout Again?
-                </h2>
-                <p class="text-xl md:text-2xl mb-12 opacity-90">
-                    Download LanguageFlag and transform your multilingual workflow
-                </p>
-
-                <div class="bg-white/10 backdrop-blur-lg rounded-3xl p-8 md:p-12 mb-8">
-                    <div class="text-6xl mb-6" aria-hidden="true">✨</div>
-                    <h3 class="text-3xl font-bold mb-4">Free</h3>
-                    <p class="text-lg opacity-90 mb-6">All features, no credit card required</p>
-                    <ul class="text-left max-w-md mx-auto mb-8 space-y-3">
-                        <li class="flex items-center">
-                            <span class="text-2xl mr-3" aria-hidden="true">✓</span>
-                            <span>All features unlocked</span>
-                        </li>
-                        <li class="flex items-center">
-                            <span class="text-2xl mr-3" aria-hidden="true">✓</span>
-                            <span>Unlimited layouts</span>
-                        </li>
-                        <li class="flex items-center">
-                            <span class="text-2xl mr-3" aria-hidden="true">✓</span>
-                            <span>Full customization</span>
-                        </li>
-                        <li class="flex items-center">
-                            <span class="text-2xl mr-3" aria-hidden="true">✓</span>
-                            <span>Free updates</span>
-                        </li>
-                    </ul>
-                    <a href="https://github.com/bohdan-ios/LanguageFlag/releases/latest/download/LanguageFlag.zip"
-                        class="inline-block bg-gradient-to-r from-purple-600 to-indigo-600 text-white px-12 py-4 rounded-full text-lg font-bold hover:shadow-2xl transition transform hover:scale-105">
-                        Download Now — It's Free
-                    </a>
-                    <p class="text-sm opacity-75 mt-4">macOS 12 Monterey or later</p>
-                </div>
-
-                <div class="text-center">
-                    <p class="text-lg opacity-90">For a limited time — completely free.</p>
-                </div>
-            </div>
-        </section>
-
     </main>
-
-    <!-- Footer -->
-    <footer class="bg-gray-900 text-white py-12 px-4 sm:px-6 lg:px-8">
-        <div class="max-w-6xl mx-auto">
-            <div class="grid md:grid-cols-3 gap-8 mb-8">
-                <div>
-                    <div class="flex items-center space-x-2 mb-4">
-                        <img src="app-icon.png" alt="LanguageFlag" width="24" height="24" loading="lazy"
-                            class="w-6 h-6 rounded">
-                        <span class="text-lg font-bold">LanguageFlag</span>
-                    </div>
-                    <p class="text-gray-300">Beautiful keyboard layout indicator for macOS</p>
-                </div>
-                <div>
-                    <h4 class="font-bold mb-4">Product</h4>
-                    <ul class="space-y-2 text-gray-300">
-                        <li><a href="#features" class="hover:text-white transition">Features</a></li>
-                        <li><a href="#demo" class="hover:text-white transition">Demo</a></li>
-                        <li><a href="#download" class="hover:text-white transition">Download</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="font-bold mb-4">Support</h4>
-                    <ul class="space-y-2 text-gray-300">
-                        <li><a href="https://bohdanios.com/languageflag/support/" class="hover:text-white transition">Help &amp; Contact</a></li>
-                        <li><a href="https://bohdanios.com/languageflag/privacy/" class="hover:text-white transition">Privacy Policy</a></li>
-                        <li><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" class="hover:text-white transition">Apple Standard EULA (App Store)</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="border-t border-gray-800 pt-8 text-center text-gray-300">
-                <p class="mb-2">&copy; 2026 LanguageFlag. Made with <span aria-hidden="true">❤️</span><span
-                        class="sr-only">love</span> for multilingual macOS users.</p>
-                <p class="text-sm opacity-75">Created by <a href="https://bohdan-ios.github.io/" target="_blank"
-                        rel="noopener noreferrer"
-                        class="hover:text-white transition underline underline-offset-2">Bohdan</a></p>
-            </div>
-        </div>
+    <footer class="wrap">
+        <span>© 2026 LanguageFlag by <a href="https://bohdanios.com/">Bohdan</a></span>
+        <nav aria-label="Footer">
+            <a href="#demo">Demo</a>
+            <a href="#download">Download</a>
+            <a href="https://github.com/bohdan-ios/LanguageFlag">GitHub</a>
+            <a href="https://bohdanios.com/languageflag/support/">Support</a>
+            <a href="https://bohdanios.com/languageflag/privacy/">Privacy Policy</a>
+            <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple Standard EULA (App Store)</a>
+        </nav>
     </footer>
-
-    <script src="main.js"></script>
 </body>
-
 </html>
