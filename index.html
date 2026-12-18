@@ -20,7 +20,7 @@
     <link rel="preload" as="image" href="macos-wallpaper.png">
     <!-- The deployment build replaces this with a locally compiled Tailwind stylesheet. -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="styles.css?v=2">
+    <link rel="stylesheet" href="styles.css?v=3">
     <script src="main.js?v=2" defer></script>
 </head>
 <body>
@@ -62,14 +62,19 @@
             </div>
             <div class="install" id="download">
                 <div class="actions">
+                    <p class="store-status">
+                        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                        <span>Mac App Store<small>Coming soon</small></span>
+                    </p>
                     <a class="primary" href="https://github.com/bohdan-ios/LanguageFlag/releases/latest/download/LanguageFlag.zip">
-                        <svg aria-hidden="true"><use href="#apple"/></svg> Download for Mac
-                    </a>
-                    <a class="secondary" id="brew" href="#homebrew">
-                        <svg aria-hidden="true"><use href="#terminal"/></svg> Homebrew
+                        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+                        Download ZIP
                     </a>
                 </div>
-                <p class="compatibility">Free <span>·</span> macOS 12 or later <span>·</span> No account needed</p>
+                <div class="install-info">
+                    <span>Free · macOS 12 or later</span>
+                    <a id="brew" href="#homebrew"><svg aria-hidden="true"><use href="#terminal"/></svg> Homebrew</a>
+                </div>
             </div>
 
             <div id="demo" aria-label="Interactive keyboard layout demo" role="group">
@@ -142,7 +147,7 @@
             <div class="questions">
                 <details>
                     <summary>How do I get started?</summary>
-                    <p><a href="#download">Download LanguageFlag</a>, open the ZIP file and drag the app to Applications. Open it and look for the flag in the menu bar. Switch between two input sources using your usual Mac shortcut to see the indicator.</p>
+                    <p><a href="#download">Choose a download option</a>. If you download the ZIP, open it and drag LanguageFlag to Applications. Launch the app and look for the flag in the menu bar. Switch layouts with your usual Mac shortcut to see the indicator.</p>
                 </details>
                 <details id="homebrew">
                     <summary>Can I install it with Homebrew?</summary>

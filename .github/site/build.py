@@ -22,7 +22,7 @@ URLS = {
 }
 ALLOW = {
     "bohdanios": ["index.html", "styles.css", "script.js", "bug-squasher.js", "flappy-swift.js", "swift-runner.js", "particle-bird.js", "favicon.svg", "assets"],
-    "languageflag": ["index.html", "styles.css", "main.js", "app-icon.png", "macos-wallpaper.png", "flags"],
+    "languageflag": ["index.html", "styles.css", "main.js", "app-icon.png", "macos-wallpaper.png", "mac-app-store.svg", "flags"],
     "quickopenapp": ["index.html", "styles.css", "app-icon.png"],
     "scrcpy": ["index.html"],
 }
@@ -82,6 +82,15 @@ def build(site, source, output, cdn):
         html = html.replace('<script src="https://cdn.tailwindcss.com"></script>', '<link rel="stylesheet" href="tailwind.css">')
     if site == "languageflag":
         html = html.replace('href="/sitemap.xml"', 'href="sitemap.xml"')
+        if os.environ.get("MAC_APP_STORE_AVAILABLE") == "true":
+            from store import PRODUCT_URL
+            badge = (f'<a class="store-badge" href="{PRODUCT_URL}">'
+                     '<img src="mac-app-store.svg" width="156" height="40" '
+                     'alt="Download on the Mac App Store"></a>')
+            html, count = re.subn(r'<p class="store-status">.*?</p>', badge, html, flags=re.S)
+            if count != 1:
+                raise ValueError("Missing or duplicate Mac App Store status")
+
     if site == "scrcpy" and not (output / "og-image.png").exists():
         html = re.sub(r' *<meta property="og:image" [^>]*og-image\.png"\s*/?>\n', '', html)
     # Marker lets migration verify the correct domain before deleting WordPress.
